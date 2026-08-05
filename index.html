@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasawwar Hussain — Video Editor & Meta Ads Runner</title>
+<meta name="description" content="Portfolio of Tasawwar Hussain — Video Editor, Graphic Designer and Meta Ads Expert based in Sargodha, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1614;
+    --bg-alt:#0a100f;
+    --surface:#142420;
+    --surface-2:#1a2f29;
+    --line: rgba(243,239,230,0.10);
+    --text:#f3efe6;
+    --muted:#8ea19c;
+    --orange:#ff7a45;
+    --orange-dim: rgba(255,122,69,0.14);
+    --teal:#3fcfc0;
+    --teal-dim: rgba(63,207,192,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk', sans-serif; font-weight:600; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{background:var(--orange); color:#0d1614;}
+
+  /* film grain / vignette */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%, rgba(63,207,192,0.06), transparent 55%),
+               radial-gradient(ellipse at 100% 100%, rgba(255,122,69,0.06), transparent 55%);
+    z-index:0;
+  }
+
+  .wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+  section{position:relative; z-index:1;}
+
+  /* ---------- TIMELINE NAV ---------- */
+  header.tl-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,22,20,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .tl-ruler{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1100px; margin:0 auto; padding:16px 28px;
+  }
+  .logo-tag{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Space Grotesk'; font-weight:700; font-size:1.15rem;
+  }
+  .logo-tag .rec{
+    width:9px; height:9px; border-radius:50%; background:var(--orange);
+    box-shadow:0 0 10px var(--orange);
+    animation:blink 1.6s infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+  nav.tl-links{display:flex; gap:2px; align-items:center;}
+  nav.tl-links a{
+    font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--muted);
+    padding:8px 12px; border-left:1px solid var(--line);
+    transition:color .2s;
+    white-space:nowrap;
+  }
+  nav.tl-links a:hover{color:var(--orange);}
+  nav.tl-links a span{display:block; color:var(--text); font-size:0.85rem; font-family:'Inter'; margin-top:2px; font-weight:500;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:22px; height:2px; background:var(--text);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:92vh; display:flex; align-items:center;
+    padding-top:60px; padding-bottom:60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--teal);
+    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:"▶"; font-size:0.6rem;}
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.3rem); line-height:1.04; margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--orange);}
+  .role-line{
+    font-family:'JetBrains Mono'; font-size:clamp(1rem,2.4vw,1.3rem); color:var(--muted); margin-bottom:32px;
+    min-height:1.6em;
+  }
+  .role-line .caret{color:var(--teal); animation:blink 1s infinite;}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:999px;
+    font-weight:600; font-size:0.95rem;
+    transition:transform .2s, box-shadow .2s;
+    cursor:pointer; border:1px solid transparent;
+  }
+  .btn-solid{background:var(--orange); color:#0d1614; box-shadow:0 8px 30px -8px rgba(255,122,69,0.6);}
+  .btn-solid:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+  .hero-socials{display:flex; gap:12px;}
+  .soc{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--surface); border:1px solid var(--line);
+    transition:border-color .2s, transform .2s;
+  }
+  .soc:hover{border-color:var(--orange); transform:translateY(-3px);}
+  .soc img{width:20px; height:20px; object-fit:contain;}
+
+  .hero-visual{position:relative; display:flex; justify-content:center; perspective:1200px;}
+  .orbit3d{position:absolute; inset:-40px; pointer-events:none; transform-style:preserve-3d; z-index:0;}
+  .orbit3d .ring{
+    position:absolute; top:50%; left:50%; border:1px solid var(--line); border-radius:50%;
+    transform-style:preserve-3d;
+  }
+  .orbit3d .ring.r1{width:340px; height:340px; margin:-170px 0 0 -170px; animation:spin3d 18s linear infinite;}
+  .orbit3d .ring.r2{width:400px; height:400px; margin:-200px 0 0 -200px; border-color:rgba(63,207,192,0.18); animation:spin3d 26s linear infinite reverse;}
+  .orbit3d .node{
+    position:absolute; width:9px; height:9px; border-radius:50%; background:var(--orange);
+    box-shadow:0 0 12px var(--orange); top:-5px; left:50%; margin-left:-4.5px;
+  }
+  .orbit3d .ring.r2 .node{background:var(--teal); box-shadow:0 0 12px var(--teal);}
+  @keyframes spin3d{
+    0%{transform:rotateX(70deg) rotateZ(0deg);}
+    100%{transform:rotateX(70deg) rotateZ(360deg);}
+  }
+  .frame{
+    position:relative; width:min(320px, 80vw); z-index:1;
+    border-radius:20px; overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--surface);
+    transform-style:preserve-3d;
+    transition:transform .25s ease-out, box-shadow .25s ease-out;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .frame img{
+    width:100%; aspect-ratio:4/5; object-fit:cover;
+    filter:grayscale(15%) contrast(1.05);
+    mix-blend-mode:normal;
+  }
+  .frame::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(160deg, rgba(63,207,192,0.28), transparent 45%, rgba(255,122,69,0.24));
+    mix-blend-mode:overlay;
+  }
+  .frame-tc{
+    position:absolute; bottom:12px; left:12px; right:12px;
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono'; font-size:0.68rem; color:var(--text);
+    background:rgba(13,22,20,0.7); padding:6px 10px; border-radius:6px;
+    z-index:2; backdrop-filter:blur(4px);
+  }
+  .frame-corner{position:absolute; width:16px; height:16px; border-color:var(--orange); z-index:2;}
+  .fc-tl{top:10px; left:10px; border-top:2px solid; border-left:2px solid;}
+  .fc-br{bottom:44px; right:10px; border-bottom:2px solid; border-right:2px solid;}
+
+  /* waveform deco */
+  .waveform{display:flex; align-items:flex-end; gap:3px; height:34px; margin-top:26px; opacity:0.55;}
+  .waveform span{width:3px; background:var(--teal); border-radius:2px; animation:wave 1.4s ease-in-out infinite;}
+
+  @keyframes wave{ 0%,100%{transform:scaleY(0.3);} 50%{transform:scaleY(1);} }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec{padding:100px 0;}
+  .sec-head{margin-bottom:52px;}
+  .tc-label{
+    font-family:'JetBrains Mono'; font-size:0.75rem; color:var(--orange);
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .tc-label::before{content:""; width:28px; height:1px; background:var(--orange);}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);}
+  .sec-head p.sub{color:var(--muted); max-width:560px; margin-top:12px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:start;}
+  .about-photo{border-radius:16px; overflow:hidden; border:1px solid var(--line);}
+  .about-photo img{filter:grayscale(10%);}
+  .about-body p{color:var(--muted); margin-bottom:16px; font-size:1.02rem;}
+  .about-meta{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:28px;}
+  .meta-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px;
+  }
+  .meta-card .k{font-family:'JetBrains Mono'; font-size:0.68rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.08em;}
+  .meta-card .v{margin-top:6px; font-weight:500;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-row{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .skill-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:26px; transition:border-color .2s, transform .2s;
+  }
+  .skill-card:hover{border-color:var(--teal); transform:translateY(-4px);}
+  .skill-top{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+  .skill-logo{
+    width:44px; height:44px; border-radius:10px; background:#fff;
+    display:flex; align-items:center; justify-content:center; padding:7px;
+  }
+  .skill-logo img{width:100%; height:100%; object-fit:contain;}
+  .skill-card h4{font-size:1.02rem;}
+  .skill-card .desc{color:var(--muted); font-size:0.88rem; margin-bottom:14px;}
+  .meter{height:5px; background:var(--bg-alt); border-radius:4px; overflow:hidden;}
+  .meter i{display:block; height:100%; background:linear-gradient(90deg, var(--teal), var(--orange)); border-radius:4px;}
+  .skill-pct{font-family:'JetBrains Mono'; font-size:0.7rem; color:var(--muted); margin-top:8px; display:block;}
+
+  /* ---------- TIMELINE (Education / Experience) ---------- */
+  .tl{position:relative; padding-left:30px;}
+  .tl::before{content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .tl-item{position:relative; padding-bottom:38px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-30px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--orange);
+  }
+  .tl-item .tl-time{font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--orange); margin-bottom:6px;}
+  .tl-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px 22px;
+  }
+  .tl-card h4{font-size:1.05rem; margin-bottom:4px;}
+  .tl-card .org{color:var(--teal); font-size:0.9rem; margin-bottom:8px;}
+  .tl-card p{color:var(--muted); font-size:0.9rem;}
+  .status-pill{
+    display:inline-block; margin-top:10px; font-family:'JetBrains Mono'; font-size:0.65rem;
+    padding:4px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted);
+  }
+  .status-pill.on{border-color:var(--teal); color:var(--teal);}
+
+  /* ---------- WORK: STATS ---------- */
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    margin-bottom:36px;
+  }
+  .stat{background:var(--surface); padding:26px 20px;}
+  .stat .num{font-family:'JetBrains Mono'; font-weight:700; font-size:1.7rem; color:var(--orange);}
+  .stat .lbl{color:var(--muted); font-size:0.78rem; margin-top:6px;}
+  .stat .delta{color:var(--teal); font-size:0.72rem; font-family:'JetBrains Mono'; margin-top:4px;}
+
+  .campaign-note{
+    display:flex; gap:12px; align-items:center; margin-bottom:28px;
+    background:var(--teal-dim); border:1px solid rgba(63,207,192,0.3);
+    padding:14px 18px; border-radius:12px; font-size:0.9rem; color:var(--text);
+  }
+  .campaign-note .dot{width:8px; height:8px; border-radius:50%; background:var(--teal); flex-shrink:0;}
+
+  .camp-table{width:100%; border-collapse:collapse; font-size:0.85rem;}
+  .camp-table th{
+    text-align:left; font-family:'JetBrains Mono'; font-size:0.68rem; color:var(--muted);
+    text-transform:uppercase; letter-spacing:0.05em; padding:10px 14px; border-bottom:1px solid var(--line);
+  }
+  .camp-table td{padding:13px 14px; border-bottom:1px solid var(--line); color:var(--text);}
+  .camp-table tr:last-child td{border-bottom:none;}
+  .camp-table .num-cell{font-family:'JetBrains Mono';}
+  .badge{
+    font-family:'JetBrains Mono'; font-size:0.65rem; padding:3px 9px; border-radius:999px;
+    background:var(--orange-dim); color:var(--orange); border:1px solid rgba(255,122,69,0.3);
+  }
+  .camp-table-wrap{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow-x:auto; padding:6px;
+  }
+
+  /* ---------- WORK: REELS ---------- */
+  .work-sub-head{display:flex; align-items:baseline; justify-content:space-between; margin:70px 0 26px;}
+  .work-sub-head h3{font-size:1.4rem;}
+  .work-sub-head .tag{font-family:'JetBrains Mono'; font-size:0.72rem; color:var(--muted);}
+  .reel-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .reel-card{
+    position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line);
+    background:#000; aspect-ratio:9/16; cursor:pointer;
+  }
+  .reel-card video{width:100%; height:100%; object-fit:cover;}
+  .reel-play{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(13,22,20,0.25); transition:opacity .25s;
+  }
+  .reel-card.playing .reel-play{opacity:0; pointer-events:none;}
+  .play-btn{
+    width:50px; height:50px; border-radius:50%; background:rgba(255,122,69,0.9);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);
+  }
+  .play-btn::after{content:""; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #0d1614; margin-left:3px;}
+  .reel-tag{
+    position:absolute; top:10px; left:10px; font-family:'JetBrains Mono'; font-size:0.62rem;
+    background:rgba(13,22,20,0.7); padding:4px 8px; border-radius:6px; color:var(--teal); z-index:2;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .form-field{margin-bottom:16px;}
+  .form-field label{display:block; font-family:'JetBrains Mono'; font-size:0.7rem; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em;}
+  .form-field input, .form-field textarea{
+    width:100%; background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:13px 14px; color:var(--text); font-family:'Inter'; font-size:0.94rem;
+  }
+  .form-field input:focus, .form-field textarea:focus{outline:none; border-color:var(--teal);}
+  .form-field textarea{resize:vertical; min-height:110px;}
+  .contact-info-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:30px;
+  }
+  .ci-row{display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line);}
+  .ci-row:last-of-type{border-bottom:none;}
+  .ci-row .ic{color:var(--orange); font-family:'JetBrains Mono'; font-size:0.8rem; width:22px;}
+  .ci-row .k{font-size:0.7rem; color:var(--muted); font-family:'JetBrains Mono'; text-transform:uppercase;}
+  .ci-row .v{margin-top:2px;}
+  .contact-socials{display:flex; gap:12px; margin-top:22px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line); padding:50px 0 30px; margin-top:40px;
+  }
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; margin-bottom:34px;}
+  .foot-links{display:flex; gap:18px; flex-wrap:wrap; font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--muted);}
+  .foot-links a:hover{color:var(--orange);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'JetBrains Mono'; font-size:0.7rem; color:var(--muted); padding-top:22px; border-top:1px solid var(--line);
+  }
+
+  .scrolltop{
+    position:fixed; bottom:26px; right:26px; width:46px; height:46px; border-radius:50%;
+    background:var(--orange); color:#0d1614; display:flex; align-items:center; justify-content:center;
+    font-weight:700; z-index:60; opacity:0; pointer-events:none; transition:opacity .25s, transform .2s;
+    box-shadow:0 8px 24px -6px rgba(255,122,69,0.6);
+  }
+  .scrolltop.show{opacity:1; pointer-events:auto;}
+  .scrolltop:hover{transform:translateY(-3px);}
+
+  /* ============ CINEMATIC 3D INTRO ============ */
+  #cineIntro{
+    position:fixed; inset:0; z-index:9999; background:#040706;
+    display:flex; align-items:center; justify-content:center;
+    perspective:1800px; overflow:hidden;
+    transition:opacity 1s ease, visibility 1s;
+  }
+  #cineIntro.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  #cineCanvas{position:absolute; inset:0; width:100%; height:100%;}
+  .cine-vignette{
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse at center, transparent 35%, #040706 92%);
+    pointer-events:none; z-index:2;
+  }
+  .cine-flare{
+    position:absolute; width:420px; height:420px; border-radius:50%; z-index:3;
+    background:radial-gradient(circle, rgba(255,204,170,0.55), rgba(255,122,69,0.15) 40%, transparent 70%);
+    filter:blur(6px); mix-blend-mode:screen; pointer-events:none;
+    top:50%; left:20%; opacity:0;
+    animation:flareMove 4.6s cubic-bezier(.22,.9,.3,1) forwards;
+  }
+  @keyframes flareMove{
+    0%{opacity:0; transform:translate(-40vw,-10vh) scale(0.4);}
+    12%{opacity:0.9;}
+    55%{opacity:0.55; transform:translate(6vw,-2vh) scale(1);}
+    100%{opacity:0; transform:translate(14vw,0) scale(1.3);}
+  }
+  .cine-stage{
+    position:relative; transform-style:preserve-3d; z-index:4;
+    width:min(420px, 82vw);
+    animation:cineReveal 5.6s cubic-bezier(.19,1,.22,1) forwards;
+  }
+  @keyframes cineReveal{
+    0%{   transform:translate3d(-46vw, 4vh, -520px) rotateY(48deg) rotateX(10deg) scale(0.72); opacity:0; }
+    8%{   opacity:1; }
+    38%{  transform:translate3d(-14vw, -1vh, -180px) rotateY(24deg) rotateX(5deg) scale(0.88); }
+    68%{  transform:translate3d(-3vw, 0, -40px) rotateY(8deg) rotateX(2deg) scale(0.97); }
+    100%{ transform:translate3d(0,0,0) rotateY(0deg) rotateX(0deg) scale(1); opacity:1; }
+  }
+  .cine-layer{ transform-style:preserve-3d; }
+  .cine-card{
+    position:relative; border-radius:22px; overflow:hidden;
+    background:linear-gradient(160deg, rgba(20,36,32,0.9), rgba(10,16,15,0.92));
+    border:1px solid rgba(243,239,230,0.14);
+    box-shadow:0 60px 120px -30px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    padding:34px 30px 28px;
+    transform:translateZ(40px);
+  }
+  .cine-card .cine-brand{
+    display:flex; align-items:center; gap:8px; margin-bottom:18px;
+    font-family:'Space Grotesk'; font-weight:700; color:#f3efe6; font-size:1rem;
+  }
+  .cine-card .cine-brand .rec{width:8px; height:8px; border-radius:50%; background:#ff7a45; box-shadow:0 0 10px #ff7a45;}
+  .cine-photo{
+    position:relative; border-radius:14px; overflow:hidden; aspect-ratio:4/5;
+    transform:translateZ(70px);
+    box-shadow:0 30px 60px -18px rgba(0,0,0,0.6);
+  }
+  .cine-photo img{width:100%; height:100%; object-fit:cover;}
+  .cine-sheen{
+    position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform:skewX(-18deg);
+    animation:sheenSweep 2.6s ease-in-out 1.1s 1;
+  }
+  @keyframes sheenSweep{ to{ left:140%; } }
+  .cine-name{
+    font-family:'Space Grotesk'; font-weight:700; color:#f3efe6;
+    font-size:1.5rem; margin-top:18px; transform:translateZ(55px);
+  }
+  .cine-name .ac{color:#ff7a45;}
+  .cine-role{
+    font-family:'JetBrains Mono'; font-size:0.72rem; color:#3fcfc0;
+    margin-top:8px; transform:translateZ(50px); letter-spacing:.03em;
+  }
+  .cine-stat-row{display:flex; gap:10px; margin-top:20px; transform:translateZ(60px);}
+  .cine-stat{
+    flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(243,239,230,0.1);
+    border-radius:10px; padding:10px 12px;
+  }
+  .cine-stat b{display:block; font-family:'JetBrains Mono'; color:#ff7a45; font-size:0.95rem;}
+  .cine-stat span{font-size:0.6rem; color:#8ea19c; font-family:'JetBrains Mono';}
+  .cine-ring{
+    position:absolute; border:1px solid rgba(63,207,192,0.25); border-radius:50%;
+    top:50%; left:50%; transform-style:preserve-3d;
+  }
+  .cine-ring.a{width:520px; height:520px; margin:-260px 0 0 -260px; transform:translateZ(-140px) rotateX(72deg); animation:ringSpin 12s linear infinite;}
+  .cine-ring.b{width:620px; height:620px; margin:-310px 0 0 -310px; border-color:rgba(255,122,69,0.18); transform:translateZ(-220px) rotateX(72deg); animation:ringSpin 18s linear infinite reverse;}
+  @keyframes ringSpin{ to{ transform:translateZ(-140px) rotateX(72deg) rotateZ(360deg); } }
+  .cine-skip{
+    position:fixed; bottom:28px; right:28px; z-index:10000;
+    font-family:'JetBrains Mono'; font-size:0.72rem; color:#8ea19c;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(243,239,230,0.16);
+    padding:9px 16px; border-radius:999px; cursor:pointer; opacity:0;
+    transition:opacity .4s, color .2s, border-color .2s;
+  }
+  .cine-skip.show{opacity:1;}
+  .cine-skip:hover{color:#ff7a45; border-color:#ff7a45;}
+  @media (prefers-reduced-motion: reduce){
+    #cineIntro{display:none;}
+  }
+  /* ============ end intro ============ */
+
+  [data-reveal]{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1; transform:translateY(0);}
+
+  /* page-load entrance animations */
+  .load-left{opacity:0; transform:translateX(-70px); animation:slideInLeft .9s cubic-bezier(.16,1,.3,1) forwards;}
+  .load-right{opacity:0; transform:translateX(70px); animation:slideInRight .9s cubic-bezier(.16,1,.3,1) forwards;}
+  .load-down{opacity:0; transform:translateY(-40px); animation:slideInDown .8s cubic-bezier(.16,1,.3,1) forwards;}
+  .load-up{opacity:0; transform:translateY(40px); animation:slideInUp .9s cubic-bezier(.16,1,.3,1) forwards;}
+  .load-scale{opacity:0; transform:scale(.85); animation:scaleIn .8s cubic-bezier(.16,1,.3,1) forwards;}
+  .d1{animation-delay:.15s;} .d2{animation-delay:.32s;} .d3{animation-delay:.5s;}
+  .d4{animation-delay:.65s;} .d5{animation-delay:.8s;}
+  @keyframes slideInLeft{ to{opacity:1; transform:translateX(0);} }
+  @keyframes slideInRight{ to{opacity:1; transform:translateX(0);} }
+  @keyframes slideInDown{ to{opacity:1; transform:translateY(0);} }
+  @keyframes slideInUp{ to{opacity:1; transform:translateY(0);} }
+  @keyframes scaleIn{ to{opacity:1; transform:scale(1);} }
+  @media (max-width: 860px){
+    nav.tl-links{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1; margin-bottom:10px;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-row{grid-template-columns:1fr;}
+    .stat-strip{grid-template-columns:1fr 1fr;}
+    .reel-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .work-sub-head{flex-direction:column; align-items:flex-start; gap:6px;}
+  }
+  @media (max-width:480px){
+    .reel-grid{grid-template-columns:1fr 1fr;}
+    .stat-strip{grid-template-columns:1fr 1fr;}
+  }
+
+  /* mobile nav drawer */
+  .mobile-drawer{
+    position:fixed; inset:0 0 0 auto; width:78%; max-width:300px; background:var(--bg-alt);
+    border-left:1px solid var(--line); z-index:70; transform:translateX(100%);
+    transition:transform .3s ease; padding:80px 26px 26px; display:flex; flex-direction:column; gap:6px;
+  }
+  .mobile-drawer.open{transform:translateX(0);}
+  .mobile-drawer a{padding:14px 0; border-bottom:1px solid var(--line); font-family:'JetBrains Mono'; font-size:0.85rem;}
+  .drawer-close{position:absolute; top:26px; right:26px; font-size:1.4rem; background:none; border:none; color:var(--text); cursor:pointer;}
+  .drawer-backdrop{position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:65; opacity:0; pointer-events:none; transition:opacity .3s;}
+  .drawer-backdrop.open{opacity:1; pointer-events:auto;}
+</style>
+</head>
+<body>
+
+<div id="cineIntro">
+  <canvas id="cineCanvas"></canvas>
+  <div class="cine-vignette"></div>
+  <div class="cine-flare"></div>
+  <div class="cine-stage">
+    <div class="cine-ring a"></div>
+    <div class="cine-ring b"></div>
+    <div class="cine-layer cine-card">
+      <div class="cine-brand"><span class="rec"></span>Tasawwar</div>
+      <div class="cine-photo">
+        <img src="assets/images/profile.jpg" alt="Tasawwar Hussain">
+        <div class="cine-sheen"></div>
+      </div>
+      <div class="cine-name">Tasawwar <span class="ac">Hussain</span></div>
+      <div class="cine-role">VIDEO EDITOR · META ADS RUNNER</div>
+      <div class="cine-stat-row">
+        <div class="cine-stat"><b>127.9K</b><span>VIEWS</span></div>
+        <div class="cine-stat"><b>2 YRS</b><span>ADS EXP.</span></div>
+        <div class="cine-stat"><b>90%</b><span>CAPCUT</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cine-skip" id="cineSkip">Skip intro ↦</div>
+
+<header class="tl-nav load-down">
+  <div class="tl-ruler">
+    <div class="logo-tag"><span class="rec"></span>Tasawwar</div>
+    <nav class="tl-links">
+      <a href="#home">00:00<span>Home</span></a>
+      <a href="#about">00:08<span>About</span></a>
+      <a href="#skills">00:14<span>Skills</span></a>
+      <a href="#education">00:20<span>Education</span></a>
+      <a href="#work">00:27<span>Work</span></a>
+      <a href="#experience">00:34<span>Experience</span></a>
+      <a href="#contact">00:41<span>Contact</span></a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HOME -->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow load-left d1">Reel rolling — Sargodha, Pakistan</div>
+      <h1 class="load-left d2">Hi There,<br>I'm <span class="accent">Tasawwar</span><br>Hussain</h1>
+      <div class="role-line load-left d3">I am into <span id="typedRole">Video Editing</span><span class="caret">|</span></div>
+      <div class="hero-cta load-left d4">
+        <a href="#about" class="btn btn-solid">About Me ↓</a>
+        <a href="#work" class="btn btn-ghost">See Work</a>
+      </div>
+      <div class="hero-socials load-left d5">
+        <a class="soc" href="https://www.instagram.com/tasawwor_hussain09?igsh=MWN4ZTUxZzdjbmczbg%3D%3D&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/logos/instagram.png" alt="Instagram"></a>
+        <a class="soc" href="https://www.facebook.com/tasawworhussain.balti" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/logos/facebook.png" alt="Facebook"></a>
+        <a class="soc" href="https://wa.me/923435120260" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      </div>
+      <div class="waveform load-left d5" id="waveform"></div>
+    </div>
+    <div class="hero-visual load-right d2" id="heroVisual">
+      <div class="orbit3d">
+        <div class="ring r1"><span class="node"></span></div>
+        <div class="ring r2"><span class="node" style="left:20%;"></span></div>
+      </div>
+      <div class="frame" id="tiltFrame">
+        <div class="frame-corner fc-tl"></div>
+        <img src="assets/images/profile.jpg" alt="Tasawwar Hussain">
+        <div class="frame-corner fc-br"></div>
+        <div class="frame-tc"><span>REC ● 00:00:14:22</span><span>SARGODHA, PK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="tc-label">00:08 — About</div>
+      <h2>The person behind the timeline</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo" data-reveal>
+        <img src="assets/images/profile.jpg" alt="Tasawwar Hussain portrait">
+      </div>
+      <div class="about-body" data-reveal>
+        <h3 style="margin-bottom:6px;">I'm Tasawwar Hussain</h3>
+        <p style="color:var(--teal); margin-bottom:18px; font-weight:500;">Video Editor · Graphic Designer · Meta Ads Runner</p>
+        <p>I'm a BSIT student at the University of Sargodha and a self-employed video editor, graphic designer, and Meta Ads runner based in Sargodha, Pakistan.</p>
+        <p>Over the past two years I've been running Meta Ads campaigns for real clients — currently managing active accounts for two businesses — while editing short-form video content and building visuals in Canva. I enjoy turning raw footage and a small budget into content that actually performs.</p>
+        <div class="about-meta">
+          <div class="meta-card"><div class="k">Email</div><div class="v">tasoobalti@gmail.com</div></div>
+          <div class="meta-card"><div class="k">Location</div><div class="v">Sargodha, Pakistan</div></div>
+          <div class="meta-card"><div class="k">Phone</div><div class="v">0343-5120260</div></div>
+          <div class="meta-card"><div class="k">Status</div><div class="v">Open to work</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="sec" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="tc-label">00:14 — Skills</div>
+      <h2>Tools I cut, design & advertise with</h2>
+    </div>
+    <div class="skills-row" data-reveal>
+      <div class="skill-card">
+        <div class="skill-top">
+          <div class="skill-logo"><img src="assets/logos/capcut.png" alt="CapCut"></div>
+          <h4>Video Editing</h4>
+        </div>
+        <div class="desc">Short-form reels & promos cut and color-graded in CapCut.</div>
+        <div class="meter"><i style="width:90%;"></i></div>
+        <span class="skill-pct">CAPCUT — PROFICIENT</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <div class="skill-logo"><img src="assets/logos/metaads.png" alt="Meta Ads"></div>
+          <h4>Meta Ads</h4>
+        </div>
+        <div class="desc">Campaign setup, targeting & reporting inside Meta Ads Manager.</div>
+        <div class="meter"><i style="width:90%;"></i></div>
+        <span class="skill-pct">2 YEARS RUNNING CAMPAIGNS</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-top">
+          <div class="skill-logo" style="background:#052e2b;"><span style="font-family:'Space Grotesk'; font-weight:700; color:var(--teal); font-size:1.1rem;">Ca</span></div>
+          <h4>Graphic Design</h4>
+        </div>
+        <div class="desc">Social creatives and ad visuals designed in Canva.</div>
+        <div class="meter"><i style="width:85%;"></i></div>
+        <span class="skill-pct">CANVA — PROFICIENT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="tc-label">00:20 — Education</div>
+      <h2>Education is the training of the mind to think</h2>
+    </div>
+    <div class="tl" data-reveal>
+      <div class="tl-item">
+        <div class="tl-time">2024 — 2028 · PURSUING</div>
+        <div class="tl-card">
+          <h4>Bachelor in Information Technology</h4>
+          <div class="org">University of Sargodha, Punjab</div>
+          <p>Currently a BSIT student, building on the technical foundation behind my digital media work.</p>
+          <span class="status-pill on">● IN PROGRESS</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">2022 — 2024 · COMPLETED</div>
+        <div class="tl-card">
+          <h4>FSc — Pre Medical</h4>
+          <div class="org">Punjab Group of Colleges, Islamabad</div>
+          <p>Completed intermediate studies before moving into IT and digital media.</p>
+          <span class="status-pill">✓ COMPLETED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="sec" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="tc-label">00:27 — Work</div>
+      <h2>Real campaigns, real numbers</h2>
+      <p class="sub">A snapshot of Meta Ads performance and recent video edits — pulled straight from the Ads Manager dashboard.</p>
+    </div>
+
+    <div class="campaign-note" data-reveal><span class="dot"></span> Currently running paid campaigns for 2 active clients — self-employed as a Meta Ads runner since Jan 2024.</div>
+
+    <div class="stat-strip" data-reveal>
+      <div class="stat"><div class="num">127.9K</div><div class="lbl">Views · 60 days</div><div class="delta">↑ 111.4%</div></div>
+      <div class="stat"><div class="num">92.1K</div><div class="lbl">Viewers · 60 days</div><div class="delta">↑ 102%</div></div>
+      <div class="stat"><div class="num">26.3K</div><div class="lbl">Post Engagements</div><div class="delta">↑ 100%</div></div>
+      <div class="stat"><div class="num">14</div><div class="lbl">Ads run in period</div><div class="delta">PKR 17.4K spent</div></div>
+    </div>
+
+    <div class="camp-table-wrap" data-reveal>
+      <table class="camp-table">
+        <thead>
+          <tr><th>Campaign</th><th>Period</th><th>Views</th><th>Viewers</th><th>Results</th><th>Spend</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Engagement — New Campaign</td><td class="num-cell">Jul 30 – Aug 9</td><td class="num-cell">22,235</td><td class="num-cell">15,336</td><td class="num-cell">3,786 ThruPlays</td><td class="num-cell">PKR 967.81</td><td><span class="badge">ACTIVE</span></td>
+          </tr>
+          <tr>
+            <td>Traffic Campaign — Instagram</td><td class="num-cell">Jul 21 – Jul 27</td><td class="num-cell">38,373</td><td class="num-cell">30,621</td><td class="num-cell">107 conversations</td><td class="num-cell">PKR 4,655.17</td><td><span class="badge">DONE</span></td>
+          </tr>
+          <tr>
+            <td>Engagement Campaign</td><td class="num-cell">Jul 19 – Jul 27</td><td class="num-cell">9,719</td><td class="num-cell">8,235</td><td class="num-cell">6 conversations</td><td class="num-cell">PKR 1,174.93</td><td><span class="badge">DONE</span></td>
+          </tr>
+          <tr>
+            <td>Boosted Instagram Reel</td><td class="num-cell">Jul 24</td><td class="num-cell">7,894</td><td class="num-cell">5,813</td><td class="num-cell">19 conversations</td><td class="num-cell">PKR 1,531.49</td><td><span class="badge">DONE</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="work-sub-head" data-reveal>
+      <h3>Video Editing Reels</h3>
+      <div class="tag">CAPCUT · AI-ASSISTED EDITS</div>
+    </div>
+    <div class="reel-grid" data-reveal>
+      <div class="reel-card" data-video="assets/videos/reel1.mp4">
+        <span class="reel-tag">CLIP 01</span>
+        <video playsinline muted preload="metadata" poster="assets/videos/reel1_poster.jpg">
+          <source src="assets/videos/reel1.mp4" type="video/mp4">
+        </video>
+        <div class="reel-play"><div class="play-btn"></div></div>
+      </div>
+      <div class="reel-card" data-video="assets/videos/reel2.mp4">
+        <span class="reel-tag">CLIP 02</span>
+        <video playsinline muted preload="metadata" poster="assets/videos/reel2_poster.jpg">
+          <source src="assets/videos/reel2.mp4" type="video/mp4">
+        </video>
+        <div class="reel-play"><div class="play-btn"></div></div>
+      </div>
+      <div class="reel-card" data-video="assets/videos/reel3.mp4">
+        <span class="reel-tag">CLIP 03</span>
+        <video playsinline muted preload="metadata" poster="assets/videos/reel3_poster.jpg">
+          <source src="assets/videos/reel3.mp4" type="video/mp4">
+        </video>
+        <div class="reel-play"><div class="play-btn"></div></div>
+      </div>
+      <div class="reel-card" data-video="assets/videos/reel4.mp4">
+        <span class="reel-tag">CLIP 04</span>
+        <video playsinline muted preload="metadata" poster="assets/videos/reel4_poster.jpg">
+          <source src="assets/videos/reel4.mp4" type="video/mp4">
+        </video>
+        <div class="reel-play"><div class="play-btn"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="tc-label">00:34 — Experience</div>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="tl" data-reveal>
+      <div class="tl-item">
+        <div class="tl-time">JAN 2024 — PRESENT</div>
+        <div class="tl-card">
+          <h4>Self Employed</h4>
+          <div class="org">Meta Ads Runner</div>
+          <p>Two years of hands-on experience running Meta Ads campaigns; currently managing accounts for 2 active clients.</p>
+          <span class="status-pill on">● CURRENT</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">MAR 2024 — JUL 2024</div>
+        <div class="tl-card">
+          <h4>Pak Freelance IT Forum</h4>
+          <div class="org">Graphic Designer — Internship</div>
+          <p>Worked on graphic design tasks as part of an internship program.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">AUG 2024 — PRESENT</div>
+        <div class="tl-card">
+          <h4>Self Employed</h4>
+          <div class="org">Video Editor</div>
+          <p>Editing short-form and AI-assisted video content using CapCut.</p>
+          <span class="status-pill on">● CURRENT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="tc-label">00:41 — Contact</div>
+      <h2>Get In Touch</h2>
+      <p class="sub">Have a project, a video to edit, or a campaign to run? Send a message.</p>
+    </div>
+    <div class="contact-grid" data-reveal>
+      <form onsubmit="return false;">
+        <div class="form-field"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-field"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+        <div class="form-field"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
+        <button class="btn btn-solid" type="submit">Submit</button>
+      </form>
+      <div class="contact-info-card">
+        <div class="ci-row"><div class="ic">TEL</div><div><div class="k">Phone</div><div class="v">0343-5120260</div></div></div>
+        <div class="ci-row"><div class="ic">MAIL</div><div><div class="k">Email</div><div class="v">tasoobalti@gmail.com</div></div></div>
+        <div class="ci-row"><div class="ic">LOC</div><div><div class="k">Location</div><div class="v">Sargodha, Pakistan</div></div></div>
+        <div class="contact-socials">
+          <a class="soc" href="https://www.instagram.com/tasawwor_hussain09?igsh=MWN4ZTUxZzdjbmczbg%3D%3D&utm_source=qr" target="_blank" rel="noopener"><img src="assets/logos/instagram.png" alt="Instagram"></a>
+          <a class="soc" href="https://www.facebook.com/tasawworhussain.balti" target="_blank" rel="noopener"><img src="assets/logos/facebook.png" alt="Facebook"></a>
+          <a class="soc" href="https://wa.me/923435120260" target="_blank" rel="noopener">💬</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-tag" style="margin-bottom:10px;"><span class="rec"></span>Tasawwar</div>
+        <p style="color:var(--muted); font-size:0.85rem; max-width:280px;">Video editor & Meta Ads runner based in Sargodha, Pakistan. Keep Rising 🚀</p>
+      </div>
+      <div class="foot-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#education">Education</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Tasawwar Hussain</span>
+      <span>Sargodha, Pakistan</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrolltop" id="scrollTop">↑</div>
+
+<script>
+  // ===== Cinematic 3D intro =====
+  (function(){
+    const intro = document.getElementById('cineIntro');
+    const skipBtn = document.getElementById('cineSkip');
+    const canvas = document.getElementById('cineCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+
+    for(let i=0;i<60;i++){
+      particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.8+0.4,
+        vy: -(Math.random()*0.35+0.08),
+        vx: (Math.random()-0.5)*0.15,
+        a: Math.random()*0.5+0.15,
+        c: Math.random() > 0.5 ? '63,207,192' : '255,122,69'
+      });
+    }
+    let rafId;
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p=>{
+        p.y += p.vy; p.x += p.vx;
+        if(p.y < -10){ p.y = canvas.height+10; p.x = Math.random()*canvas.width; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(${p.c},${p.a})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = `rgba(${p.c},0.8)`;
+        ctx.fill();
+      });
+      rafId = requestAnimationFrame(draw);
+    }
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      draw();
+      setTimeout(()=> skipBtn.classList.add('show'), 1200);
+    } else {
+      intro.classList.add('hide');
+    }
+
+    function endIntro(){
+      intro.classList.add('hide');
+      skipBtn.classList.remove('show');
+      cancelAnimationFrame(rafId);
+      document.body.style.overflow = '';
+    }
+    document.body.style.overflow = 'hidden';
+    const introTimer = setTimeout(()=>{ endIntro(); document.body.style.overflow=''; }, 6400);
+    skipBtn.addEventListener('click', ()=>{ clearTimeout(introTimer); endIntro(); });
+  })();
+
+  // typing effect
+  const roles = ["Video Editing", "Graphic Designing", "Meta Ads Running"];
+  const typedEl = document.getElementById('typedRole');
+  let ri = 0, ci = 0, deleting = false;
+  function tick(){
+    const word = roles[ri];
+    if(!deleting){
+      ci++;
+      typedEl.textContent = word.slice(0, ci);
+      if(ci === word.length){ deleting = true; setTimeout(tick, 1400); return; }
+    } else {
+      ci--;
+      typedEl.textContent = word.slice(0, ci);
+      if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+    }
+    setTimeout(tick, deleting ? 45 : 85);
+  }
+  tick();
+
+  // 3D tilt on hero photo
+  const heroVisual = document.getElementById('heroVisual');
+  const tiltFrame = document.getElementById('tiltFrame');
+  if(heroVisual && tiltFrame && !window.matchMedia('(pointer: coarse)').matches){
+    heroVisual.addEventListener('mousemove', (e)=>{
+      const r = heroVisual.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      tiltFrame.style.transform = `rotateY(${x*16}deg) rotateX(${-y*16}deg) translateZ(10px)`;
+    });
+    heroVisual.addEventListener('mouseleave', ()=>{
+      tiltFrame.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+    });
+  }
+
+  // waveform bars
+  const wf = document.getElementById('waveform');
+  for(let i=0;i<28;i++){
+    const s = document.createElement('span');
+    const h = 8 + Math.random()*26;
+    s.style.height = h+'px';
+    s.style.animationDelay = (Math.random()*1.4)+'s';
+    wf.appendChild(s);
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+  // scroll top button
+  const stBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', ()=>{
+    stBtn.classList.toggle('show', window.scrollY > 500);
+  });
+  stBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // mobile drawer
+  const burger = document.getElementById('burgerBtn');
+  const drawer = document.getElementById('mobileDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+  const closeBtn = document.getElementById('drawerClose');
+  function openDrawer(){ drawer.classList.add('open'); backdrop.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+  burger.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeDrawer));
+
+  // reel play/pause
+  document.querySelectorAll('.reel-card').forEach(card=>{
+    const video = card.querySelector('video');
+    card.addEventListener('click', (e)=>{
+      if(e.target === video && !video.paused) return; // let native controls handle scrubbing while playing
+      document.querySelectorAll('.reel-card').forEach(other=>{
+        if(other!==card){
+          other.classList.remove('playing');
+          const ov = other.querySelector('video');
+          ov.pause(); ov.removeAttribute('controls');
+        }
+      });
+      if(video.paused){
+        video.muted = false;
+        video.setAttribute('controls','');
+        const p = video.play();
+        if(p && p.catch){ p.catch(()=>{ video.muted = true; video.play(); }); }
+        card.classList.add('playing');
+      } else {
+        video.pause();
+        card.classList.remove('playing');
+      }
+    });
+  });
+</script>
+</body>
+</html>
